@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Begleitdemo zu Java aktuell. Am Beispiel einer Ticketausstellung zeigt JobRunr, welche Schritte bei einem Retry erneut laufen.">
+    <title>Wiederaufnehmbare Hintergrundjobs mit JobRunr · Java aktuell</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/demo.js" type="module"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="shell masthead-inner">
+            <p><strong>Java aktuell</strong><span>Begleitdemo zum Fachartikel</span></p>
+            <a id="dashboard" href="http://localhost:8000/dashboard">JobRunr-Dashboard öffnen</a>
+        </div>
+    </header>
+
+    <main>
+        <header class="intro">
+            <div class="shell intro-inner">
+                <p class="article-topic">Durable Execution ohne Workflow-Engine</p>
+                <h1>Wiederaufnehmbare Hintergrundjobs mit JobRunr</h1>
+                <p class="lead">Der Ticketdienst speichert die Ticketnummer. Bevor seine HTTP-Antwort das Konferenzportal erreicht, bricht die Verbindung ab. Die Job-History zeigt, welche Schritte JobRunr beim Retry überspringt und welche erneut laufen.</p>
+            </div>
+        </header>
+
+        <div class="shell workspace">
+            <section class="controls" aria-labelledby="run-title">
+                <h2 id="run-title">Ticketausstellung</h2>
+                <form id="run-form">
+                    <fieldset>
+                        <legend>Antwort des Ticketdiensts</legend>
+                        <label class="choice">
+                            <input type="radio" name="scenario" value="true" checked>
+                            <span><strong>Verbindungsabbruch nach dem Commit</strong><small>Der Ticketdienst speichert die Nummer und schliesst die Verbindung vor der HTTP-Antwort.</small></span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="scenario" value="false">
+                            <span><strong>Reguläre HTTP-Antwort</strong><small>Der Ticketdienst liefert die Nummer beim ersten Aufruf.</small></span>
+                        </label>
+                    </fieldset>
+                    <button type="submit" aria-disabled="false">Ticketausstellung starten</button>
+                    <p id="error" role="alert"></p>
+                </form>
+            </section>
+
+            <section class="observation" aria-labelledby="observation-title">
+                <header class="observation-heading">
+                    <h2 id="observation-title">Job-History</h2>
+                    <p id="status" role="status">Kein Job gestartet</p>
+                </header>
+                <ol class="steps">
+                    <li>
+                        <div><strong>Ticketdaten vorbereiten</strong><code>prepare-pass</code></div>
+                        <span id="prepare">Offen</span>
+                    </li>
+                    <li>
+                        <div><strong>Ticketnummer anfordern</strong><code>issue-ticket</code></div>
+                        <span id="issue">Offen</span>
+                    </li>
+                    <li>
+                        <div><strong>Ticketnummer der Anmeldung zuordnen</strong><code>assign-ticket</code></div>
+                        <span id="assign">Offen</span>
+                    </li>
+                </ol>
+                <dl class="measurements">
+                    <div><dt>Preparations</dt><dd id="preparations">–</dd></div>
+                    <div><dt>HTTP-Requests</dt><dd id="requests">–</dd></div>
+                    <div><dt>Fehlgeschlagene Versuche</dt><dd id="failures">–</dd></div>
+                    <div><dt>Gültige Tickets</dt><dd id="tickets">–</dd></div>
+                </dl>
+                <p class="job-id" id="job-row" hidden>Job-ID <code id="job-id"></code></p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
